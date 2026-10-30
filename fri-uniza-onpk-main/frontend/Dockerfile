@@ -1,0 +1,16 @@
+FROM node:26.13.0
+
+COPY . .
+
+RUN npm install 
+
+ENV PORT=3000
+ENV BACKEND_URL=http://localhost:8080
+ENV APP_VERSION=0.0.0-dev
+ENV INSTANCE_NAME=
+
+EXPOSE 3000
+
+USER node
+
+CMD ["node", "server.js"]
