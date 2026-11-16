@@ -1,0 +1,6 @@
+frontend:
+  replicas: 3
+
+labels:
+  app: 
+  tier: frontend
