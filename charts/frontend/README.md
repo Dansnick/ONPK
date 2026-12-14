@@ -4,7 +4,7 @@
 - namespace: tasklist
 - appVersion: 1.0.0
 - env:
-  - BACKEND_URL: http://localhost:8080
+  - BACKEND_URL: http://backend:8080
   - APP_VERSION: 1.0.0-dev
 - frontend:
   - replicaCount: 3
@@ -14,7 +14,7 @@
     - release: stable
     - environment: dev
   - image:
-    - repository: alreadyusedname/frontend
+    - repository: alreadyusedname/frontend@sha256:4a5ffc20e9af183699ef05321a86a9e333cd15cd6c28385a75bb87ba22a08e39
     - name: frontend
     - pullPolicy: IfNotPresent
   - service:

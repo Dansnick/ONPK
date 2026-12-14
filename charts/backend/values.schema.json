@@ -1,4 +1,3 @@
-
 {
   "$schema": "https://json-schema.org/draft-07/schema#",
   "type": "object",
@@ -24,7 +23,6 @@
           "properties": {
             "repository": { "type": "string" },
             "name": { "type": "string" },
-            "tag": { "type": "string" },
             "pullPolicy": { "type": "string" }
           }
         },
@@ -33,6 +31,12 @@
           "properties": {
             "type": { "type": "string" },
             "port": { "type": "integer", "minimum": 8080, "maximum": 8080 }
+          }
+        },
+        "secret": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" }
           }
         },
         "resources": {

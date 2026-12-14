@@ -23,7 +23,6 @@
           "properties": {
             "repository": { "type": "string" },
             "name": { "type": "string" },
-            "tag": { "type": "string" },
             "pullPolicy": { "type": "string" }
           }
         },

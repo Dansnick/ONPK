@@ -13,7 +13,6 @@
   - image:
     - repository: mongo
     - name: mongo
-    - tag: 7
     - pullPolicy: IfNotPresent
   - service:
     - type: ClusterIP
@@ -23,8 +22,8 @@
       - cpu: 100m
       - memory: 100Mi
     - limits:
-      - cpu: 200m
-      - memory: 200Mi
+      - cpu: 1000m
+      - memory: 1Gi
   - volume:
     - name: tasklist-volume
     - path: /cache

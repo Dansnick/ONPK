@@ -11,12 +11,14 @@
     - release: stable
     - environment: dev
   - image:
-    - repository: alreadyusedname/backend
+    - repository: alreadyusedname/backend@sha256:4fa935154f8964caa29b7b2be1bdebff38e4dc7aa09500b874d42dcf970fc63e
     - name: backend
     - pullPolicy: IfNotPresent
   - service:
     - type: ClusterIP
     - port: 8080
+  - secret:
+    - name: mongodb-secret
   - resources:
     - requests:
       - cpu: 100m
