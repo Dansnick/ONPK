@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["namespace", "appVersion", "mongodb"],
+  "properties": {
+    "namespace": { "type":"string" },
+    "appVersion": { "type": "string", "pattern":  "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "mongodb": {
+      "type": "object",
+      "properties": {
+        "replicaCount": { "type": "integer", "minimum": 1 },
+        "labels": {
+          "type": "object",
+          "properties": {
+            "app": { "type": "string" },
+            "tier": { "type": "string" },
+            "release": { "type": "string", "enum": ["stable", "rolling"] },
+            "environment": { "type": "string", "enum": ["dev", "staging", "prod"] }
+          }
+        },
+        "image": {
+          "type": "object",
+          "properties": {
+            "repository": { "type": "string" },
+            "name": { "type": "string" },
+            "tag": { "type": "string" },
+            "pullPolicy": { "type": "string" }
+          }
+        },
+        "service": {
+          "type": "object",
+          "properties": {
+            "type": { "type": "string" },
+            "port": { "type": "integer", "minimum": 27017, "maximum": 27017 }
+          }
+        },
+        "resources": {
+          "type": "object",
+          "properties": {
+            "requests": {
+              "type": "object",
+              "properties": {
+                "cpu": { "type": "string", "pattern": "^[0-9]{1,}[A-Za-z]{1,}$" },
+                "memory": { "type": "string", "pattern": "^[0-9]{1,}[A-Za-z]{1,}$" }
+              }
+            },
+            "limits": {
+              "type": "object",
+              "properties": {
+                "cpu": { "type": "string", "pattern": "^[0-9]{1,}[A-Za-z]{1,}$" },
+                "memory": { "type": "string", "pattern": "^[0-9]{1,}[A-Za-z]{1,}$" }
+              }
+            }
+          }
+        },
+        "volume": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "path": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

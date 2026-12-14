@@ -31,26 +31,6 @@ Create chart name and version as used by the chart label.
 {{- end }}
 
 {{/*
-Common labels
-*/}}
-{{- define "frontend.labels" -}}
-helm.sh/chart: {{ include "frontend.chart" . }}
-{{ include "frontend.selectorLabels" . }}
-{{- if .Chart.AppVersion }}
-app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
-{{- end }}
-app.kubernetes.io/managed-by: {{ .Release.Service }}
-{{- end }}
-
-{{/*
-Selector labels
-*/}}
-{{- define "frontend.selectorLabels" -}}
-app.kubernetes.io/name: {{ include "frontend.name" . }}
-app.kubernetes.io/instance: {{ .Release.Name }}
-{{- end }}
-
-{{/*
 Create the name of the service account to use
 */}}
 {{- define "frontend.serviceAccountName" -}}
@@ -59,4 +39,29 @@ Create the name of the service account to use
 {{- else }}
 {{- default "default" .Values.serviceAccount.name }}
 {{- end }}
+{{- end }}
+
+
+{{/* Labels */}}
+{{- define "frontend.labels" -}}
+app: {{ .Values.frontend.labels.app | quote }}
+tier: {{ .Values.frontend.labels.tier | quote }}
+release: {{ .Values.frontend.labels.release | quote }}
+environment: {{ .Values.frontend.labels.environment | quote }}
+{{- end }}
+
+{{/* Selector Labels */}}
+{{- define "frontend.selectorLabels" -}}
+app: {{ .Values.frontend.labels.app | quote }}
+tier: {{ .Values.frontend.labels.tier | quote }}
+{{- end }}
+
+{{/* Resources */}}
+{{- define "frontend.resources" -}}
+requests:
+  cpu: {{ .Values.frontend.resources.requests.cpu | quote }}
+  memory: {{ .Values.frontend.resources.requests.memory | quote }}
+limits:
+  cpu: {{ .Values.frontend.resources.limits.cpu | quote }}
+  memory: {{ .Values.frontend.resources.limits.memory | quote }}
 {{- end }}
