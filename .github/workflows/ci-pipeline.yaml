@@ -1,0 +1,75 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: main
+
+env:
+  REGISTRY: docker.io/
+  FRONTEND_IMAGE: ${{ secrets.DOCKER_HUB_USERNAME }}/frontend
+  BACKEND_IMAGE: ${{ secrets.DOCKER_HUB_USERNAME }}/backend
+
+jobs:
+  # Build and push a frontend image
+  build_push_frontend:
+    name: Build and push a frontend image
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        shell: bash
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the repository to the runner
+        uses: actions/checkout@v7
+      - name: Read versions
+        id: get-version
+        run: echo "version=$(cat version-frontend)" >> "$GITHUB_OUTPUT"
+      - name: Build frontend image
+        id: build-frontend
+        uses: redhat-actions/buildah-build@v3
+        with:
+          image: ${{ env.FRONTEND_IMAGE }}
+          tags: ${{ steps.get-version.outputs.version }}
+          containerfiles: ./frontend/Dockerfile
+          layers: true
+      - name: Push builded image to registry
+        uses: redhat-actions/push-to-registry@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          image: ${{ steps.build-frontend.outputs.image }}
+          tags: ${{ steps.build-frontend.outputs.tags }}
+          username: ${{ secrets.DOCKER_HUB_USERNAME }}
+          password: ${{ secrets.DOCKER_HUB_TOKEN }}
+
+  # Build and push a backend image
+  build_push_backend:
+    name: Build and push a backend image
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        shell: bash
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the repository to the runner
+        uses: actions/checkout@v7
+      - name: Read versions
+        id: get-version
+        run: echo "version=$(cat version-backend)" >> "$GITHUB_OUTPUT"
+      - name: Build backend image
+        id: build-backend
+        uses: redhat-actions/buildah-build@v3
+        with:
+          image: ${{ env.BACKEND_IMAGE }}
+          tags: ${{ steps.get-version.outputs.version }}
+          containerfiles: ./backend/Dockerfile
+          layers: true
+      - name: Push builded image to registry
+        uses: redhat-actions/push-to-registry@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          image: ${{ steps.build-backend.outputs.image }}
+          tags: ${{ steps.build-backend.outputs.tags }}
+          username: ${{ secrets.DOCKER_HUB_USERNAME }}
+          password: ${{ secrets.DOCKER_HUB_TOKEN }}
