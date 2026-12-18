@@ -23,8 +23,6 @@ jobs:
     steps:
       - name: Check out the repository to the runner
         uses: actions/checkout@v7
-      - name: List files # TODO DELETE
-        run: ls -laR
       - name: Read versions
         id: get-version
         run: |
@@ -35,8 +33,7 @@ jobs:
         with:
           image: ${{ env.FRONTEND_IMAGE }}
           tags: ${{ steps.get-version.outputs.version }}
-          workdir: ./fri-uniza-onpk-main/frontend/
-          containerfiles: ./Dockerfile
+          containerfiles: ./fri-uniza-onpk-main/frontend/Dockerfile
           layers: true
       - name: Push builded image to registry
         uses: redhat-actions/push-to-registry@v3
