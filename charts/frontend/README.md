@@ -2,10 +2,9 @@
 
 ## Default values for values.yaml
 - namespace: tasklist
-- appVersion: 1.0.0
 - env:
   - BACKEND_URL: http://backend:8080
-  - APP_VERSION: 1.0.0-dev
+  - APP_VERSION: 1.0.0
 - frontend:
   - replicaCount: 3
   - labels:
