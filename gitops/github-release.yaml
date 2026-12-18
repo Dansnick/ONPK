@@ -1,0 +1,11 @@
+apiVersion: source.toolkit.fluxcd.io/v2
+kind: GitHubRelease
+metadata:
+  name: frontend-release
+  namespace: flux-system
+spec:
+  interval: 5m
+  owner: Dansnick
+  repository: https://github.com/Dansnick/ONPK
+  ref:
+    tag: v*
