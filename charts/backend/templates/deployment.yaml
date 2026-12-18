@@ -26,6 +26,10 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: metadata.name
+        {{- range $key, $value := .Values.env }}
+          - name: {{ $key | quote }}
+            value: {{ $value | quote }}
+        {{- end }}
         ports:
           - containerPort: {{ .Values.backend.service.port }}
         resources: {{- include "backend.resources" . | nindent 10 }}

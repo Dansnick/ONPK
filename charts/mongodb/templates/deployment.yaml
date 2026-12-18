@@ -27,6 +27,10 @@ spec:
             secretKeyRef:
               name: "mongodb-secret"
               key: "password"
+        {{- range $key, $value := .Values.env }}
+          - name: {{ $key | quote }}
+            value: {{ $value | quote }}
+        {{- end }}
         ports:
           - containerPort: {{ .Values.mongodb.service.port }}
         resources: {{- include "mongodb.resources" . | nindent 10 }}

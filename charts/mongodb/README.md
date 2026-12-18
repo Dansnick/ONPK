@@ -2,7 +2,8 @@
 
 ## Default values in values.yaml
 - namespace: tasklist
-- appVersion: 7.0.0
+- env:
+  - APP_VERSION: 7.0.0
 - mongodb:
   - replicaCount: 1
   - labels:

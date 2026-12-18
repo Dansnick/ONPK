@@ -2,10 +2,9 @@
 {
   "$schema": "https://json-schema.org/draft-07/schema#",
   "type": "object",
-  "required": ["namespace", "appVersion", "env", "frontend"],
+  "required": ["namespace", "env", "frontend"],
   "properties": {
     "namespace": { "type":"string" },
-    "appVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
     "env": {
       "BACKEND_URL": { "type": "string" },
       "APP_VERSION": { "type": "string" }

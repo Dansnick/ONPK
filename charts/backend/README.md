@@ -2,7 +2,8 @@
 
 ## Default values for values.yaml
 - namespace: tasklist
-- appVersion: 1.0.0
+- env:
+  - APP_VERSION: 1.0.0
 - backend:
   - replicaCount: 2
   - labels:
