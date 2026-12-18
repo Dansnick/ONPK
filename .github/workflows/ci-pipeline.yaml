@@ -30,7 +30,7 @@ jobs:
         with:
           image: ${{ env.FRONTEND_IMAGE }}
           tags: ${{ steps.get-version.outputs.version }}
-          containerfiles: ./frontend/Dockerfile
+          containerfiles: ./fri-uniza-onpk-main/frontend/Dockerfile
           layers: true
       - name: Push builded image to registry
         uses: redhat-actions/push-to-registry@v3
@@ -63,7 +63,7 @@ jobs:
         with:
           image: ${{ env.BACKEND_IMAGE }}
           tags: ${{ steps.get-version.outputs.version }}
-          containerfiles: ./backend/Dockerfile
+          containerfiles: ./fri-uniza-onpk-main/backend/Dockerfile
           layers: true
       - name: Push builded image to registry
         uses: redhat-actions/push-to-registry@v3
