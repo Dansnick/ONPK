@@ -115,7 +115,7 @@ FluxCD je využívaný pre kontinuálne nasadenie (CD) z GitHub repozitára.
 
 3. **Overenie nasadených aplikácií**:
    ```bash
-   kubectl get pods -n onpk
+   kubectl get pods -n tasklist
    ```
    - Všetky pody by mali byť v stave `Running`.
 
