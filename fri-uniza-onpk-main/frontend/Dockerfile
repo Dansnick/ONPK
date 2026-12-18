@@ -1,4 +1,4 @@
-FROM node:26.13.0
+FROM node:22.23.5
 
 COPY . .
 
