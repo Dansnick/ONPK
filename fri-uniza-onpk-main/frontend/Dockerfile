@@ -1,9 +1,12 @@
 FROM node:22.23.5
 
-COPY package.json ./
-COPY . .
+WORKDIR /app
 
-RUN npm install 
+COPY package.json ./
+
+RUN npm install
+
+COPY . .
 
 ENV PORT=3000
 ENV BACKEND_URL=http://localhost:8080
