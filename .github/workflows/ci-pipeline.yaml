@@ -41,7 +41,7 @@ jobs:
           files: |
             ${{ env.FRONTEND_CHART_DIR }}/values.yaml
         env:
-          GITHUB_TOKEN: ${{ secrets.PAT_WITH_REPO_SCOPE }}
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Build frontend image
         id: build-frontend
         uses: redhat-actions/buildah-build@v3
@@ -85,7 +85,7 @@ jobs:
           files: |
             ${{ env.BACKEND_CHART_DIR }}/values.yaml
         env:
-          GITHUB_TOKEN: ${{ secrets.PAT_WITH_REPO_SCOPE }}
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Build backend image
         id: build-backend
         uses: redhat-actions/buildah-build@v3
