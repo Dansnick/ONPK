@@ -1,6 +1,6 @@
 FROM node:22.23.5
 
-WORKDIR /app
+WORKDIR /app/fri-uniza-onpk-main/frontend/
 
 COPY package.json ./
 
