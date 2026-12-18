@@ -35,7 +35,8 @@ jobs:
         with:
           image: ${{ env.FRONTEND_IMAGE }}
           tags: ${{ steps.get-version.outputs.version }}
-          containerfiles: ./fri-uniza-onpk-main/frontend/Dockerfile
+          workdir: ./fri-uniza-onpk-main/frontend/
+          containerfiles: ./Dockerfile
           layers: true
       - name: Push builded image to registry
         uses: redhat-actions/push-to-registry@v3
