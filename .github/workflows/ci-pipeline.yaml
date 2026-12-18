@@ -4,6 +4,9 @@ on:
   push:
     tags: "v*"
 
+permissions:
+  contents: write
+
 env:
   REGISTRY: docker.io/
   FRONTEND_IMAGE: ${{ secrets.DOCKER_HUB_USERNAME }}/frontend
