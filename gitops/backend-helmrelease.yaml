@@ -17,13 +17,11 @@ spec:
         name: ONPK
         namespace: flux-system
   valuesFrom:
-    - kind: GitHubRelease
-      name: backend-release
+    - kind: ConfigMap
+      name: backend-values
       valuesKey: values.yaml
       targetPath: image.tag
-      optional: false
-    - kind: GitHubRelease
-      name: backend-release
+    - kind: ConfigMap
+      name: backend-values
       valuesKey: values.yaml
       targetPath: env.APP_VERSION
-      optional: false

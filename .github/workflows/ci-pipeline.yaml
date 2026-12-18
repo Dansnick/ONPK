@@ -4,9 +4,6 @@ on:
   push:
     tags: "v*"
 
-permissions:
-  contents: write
-
 env:
   REGISTRY: docker.io/
   FRONTEND_IMAGE: ${{ secrets.DOCKER_HUB_USERNAME }}/frontend
@@ -33,15 +30,6 @@ jobs:
         run: |
           yq eval '.env.APP_VERSION = "${{ steps.build-frontend.get-version.version }}"' -i ${{ env.FRONTEND_CHART_DIR }}/values.yaml
           yq eval '.frontend.image.tag = "${{ steps.build-frontend.get-version.version }}"' -i ${{ env.FRONTEND_CHART_DIR }}/values.yaml
-      - name: Create a GitHub Release
-        uses: softprops/action-gh-release@v3
-        with:
-          tag_name: ${{ steps.build-frontend.get-version.version }}
-          name: Release ${{ steps.build-frontend.get-version.version }}
-          files: |
-            ${{ env.FRONTEND_CHART_DIR }}/values.yaml
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
       - name: Build frontend image
         id: build-frontend
         uses: redhat-actions/buildah-build@v3
@@ -77,15 +65,6 @@ jobs:
         run: |
           yq eval '.env.APP_VERSION = "${{ steps.build-backend.get-version.version }}"' -i ${{ env.BACKEND_CHART_DIR }}/values.yaml
           yq eval '.backend.image.tag = "${{ steps.build-backend.get-version.version }}"' -i ${{ env.BACKEND_CHART_DIR }}/values.yaml
-      - name: Create a GitHub Release
-        uses: softprops/action-gh-release@v3
-        with:
-          tag_name: ${{ steps.build-backend.get-version.version }}
-          name: Release ${{ steps.build-backend.get-version.version }}
-          files: |
-            ${{ env.BACKEND_CHART_DIR }}/values.yaml
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
       - name: Build backend image
         id: build-backend
         uses: redhat-actions/buildah-build@v3
