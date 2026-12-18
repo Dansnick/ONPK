@@ -1,6 +1,6 @@
 FROM node:22.23.5
 
-COPY package.json ./
+COPY ./fri-uniza-onpk-main/frontend/package.json ./
 
 RUN npm install
 
