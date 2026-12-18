@@ -1,7 +1,5 @@
 FROM node:22.23.5
 
-WORKDIR ./fri-uniza-onpk-main/frontend/
-
 COPY package.json ./
 
 RUN npm install
