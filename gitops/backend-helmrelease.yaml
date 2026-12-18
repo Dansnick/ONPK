@@ -1,0 +1,24 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: backend-helmrelease
+  namespace: flux-system
+spec:
+  interval: 15m
+  timeout: 5m
+  releaseName: backend
+  targetNamespace: tasklist
+  chart:
+    spec:
+      chart: ./charts/backend
+      sourceRef:
+        kind: GitRepository
+        name: ONPK
+        namespace: flux-system
+  valuesFrom:
+    - kind: ConfigMap
+      name: backend-version
+      targetPath: image.tag
+    - kind: ConfigMap
+      name: backend-version
+      targetPath: APP_VERSION
