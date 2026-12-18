@@ -14,6 +14,7 @@
   - image:
     - repository: alreadyusedname/backend@sha256:4fa935154f8964caa29b7b2be1bdebff38e4dc7aa09500b874d42dcf970fc63e
     - name: backend
+    - tag: 1.0.0
     - pullPolicy: IfNotPresent
   - service:
     - type: ClusterIP

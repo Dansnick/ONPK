@@ -15,6 +15,7 @@ spec:
       containers:  
       - image: {{ .Values.frontend.image.repository | quote }}
         name: {{ .Values.frontend.image.name | quote }}
+        tag: {{ .Values.frontend.image.tag | quote }}
         imagePullPolicy: {{ .Values.frontend.image.pullPolicy }}
         env:
         {{- range $key, $value := .Values.env }}

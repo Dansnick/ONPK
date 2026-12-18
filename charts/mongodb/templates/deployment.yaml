@@ -15,6 +15,7 @@ spec:
       containers:
       - image: {{ .Values.mongodb.image.repository | quote }}
         name: {{ .Values.mongodb.image.name | quote }}
+        tag: {{ .Values.mongodb.image.tag | quote }}
         imagePullPolicy: {{ .Values.mongodb.image.pullPolicy }}
         env:
         - name: "MONGO_INITDB_ROOT_USERNAME"

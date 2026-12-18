@@ -14,6 +14,7 @@
   - image:
     - repository: mongo
     - name: mongo
+    - tag: 7.0.0
     - pullPolicy: IfNotPresent
   - service:
     - type: ClusterIP

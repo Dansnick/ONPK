@@ -15,6 +15,7 @@ spec:
       containers:
       - image: {{ .Values.backend.image.repository | quote }}
         name: {{ .Values.backend.image.name | quote }}
+        tag: {{ .Values.backend.image.tag | quote }}
         imagePullPolicy: {{ .Values.backend.image.pullPolicy }}
         env:
         - name: "MONGO_URL"
