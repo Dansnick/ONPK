@@ -15,9 +15,6 @@ jobs:
   build_push_frontend:
     name: Build and push a frontend image
     runs-on: ubuntu-24.04
-    defaults:
-      run:
-        shell: bash
     permissions:
       contents: read
     steps:
