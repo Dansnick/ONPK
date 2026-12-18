@@ -2,6 +2,7 @@ name: CI Pipeline
 
 on:
   push:
+    tags: "v*"
     branches: main
 
 env:
