@@ -1,6 +1,6 @@
 FROM node:22.23.5
 
-COPY package*.json .
+COPY package.json ./
 COPY . .
 
 RUN npm install 
