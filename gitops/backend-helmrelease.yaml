@@ -11,14 +11,19 @@ spec:
   chart:
     spec:
       chart: ./charts/backend
+      version: "v*"
       sourceRef:
         kind: GitRepository
         name: ONPK
         namespace: flux-system
   valuesFrom:
-    - kind: ConfigMap
-      name: backend-version
+    - kind: GitHubRelease
+      name: backend-release
+      valuesKey: values.yaml
       targetPath: image.tag
-    - kind: ConfigMap
-      name: backend-version
-      targetPath: APP_VERSION
+      optional: false
+    - kind: GitHubRelease
+      name: backend-release
+      valuesKey: values.yaml
+      targetPath: env.APP_VERSION
+      optional: false
