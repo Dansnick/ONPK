@@ -1,8 +1,10 @@
 FROM node:22.23.5
 
-COPY . .
+COPY ./fri-uniza-onpk-main/backend/package.json ./
 
-RUN npm install 
+RUN npm install
+
+COPY . .
 
 ENV PORT=8080
 ENV MONGO_URL=mongodb://localhost:27017
