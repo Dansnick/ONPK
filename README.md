@@ -45,36 +45,36 @@ Projekt podporuje nasadenie pomocou Helm chartov pre Kubernetes.
 ### Nasadenie
 1. **Pridať Helm repozitár** (ak je potrebné):
    ```bash
-   helm repo add onpk https://dansnick.github.io/ONPK/helm/
+   helm repo add onpk https://dansnick.github.io/ONPK/charts/
    helm repo update
    ```
 2. **Nasadenie chartu**:
    ```bash
-   helm install frontend ./charts/frontend --namespace tasklist --create-namespace
-   helm install backend ./charts/backend --namespace tasklist --create-namespace
    helm install mongodb ./charts/mongodb --namespace tasklist --create-namespace
+   helm install backend ./charts/backend --namespace tasklist --create-namespace
+   helm install frontend ./charts/frontend --namespace tasklist --create-namespace
    ```
-3. **Overenie nasadenia**:
+3. **Spustenie port-forward**
    ```bash
-   kubectl get pods -n tasklist
+   kubectl port-forward deployment/frontend 3000:3000 --namespace tasklist
    ```
 
 ### Overenie funkčnosti
 1. **Zoznam nasadených podov**:
    ```bash
-   kubectl get pods -n onpk
+   kubectl get pods --namespace tasklist
    ```
    - Všetky pody by mali byť v stave `Running`.
 
 2. **Overenie prístupnosti služby**:
    ```bash
-   kubectl get svc -n onpk
+   kubectl get svc --namespace tasklist
    ```
    - Získanie externého alebo interného endpointu služby.
 
 3. **Overenie logov**:
    ```bash
-   kubectl logs -l app=onpk -n onpk
+   kubectl logs -l app=tasklist --namespace tasklist
    ```
    - Overenie, že služba beží bez chýb.
    - Po nasadení všetkých chartov musí stavový riadok hlásiť pripojenie a musí byť možné úlohu pridať, zmazať a označiť ju ako splnenú. Po zvýšení počtu replík backendu sa bude meniť v pätičke identifikácia inštancie.
@@ -83,13 +83,14 @@ Projekt podporuje nasadenie pomocou Helm chartov pre Kubernetes.
 
 ## CI/CD s FluxCD
 
-CI je riešený prostredníctvom GitHub Actions.
+CI je riešený prostredníctvom GitHub Actions v priečinku .github/workflows. Riešenie prostredníctvom GitHub Actions bolo oproti Tektonu zvolené z dôvodov väčšej jednoduchosti. Pri GitHub Actions je možné riešiť napr. CI pipeline jedným workflow súborom. Na druhej strane pri Tektone by bolo vyžadovaných viacero súborov ako napr. pipeline, pipelineRun, task, taskRun, apod.
 FluxCD je využívaný pre kontinuálne nasadenie (CD) z GitHub repozitára.
 
 ### Nastavenie FluxCD
 1. **Inštalácia FluxCD CLI** (ak nie je nainštalovaný):
    ```bash
    curl -s https://fluxcd.io/install.sh | sudo bash
+   flux check
    ```
 2. **Pripojenie k repozitáru**:
    ```bash
@@ -115,7 +116,7 @@ FluxCD je využívaný pre kontinuálne nasadenie (CD) z GitHub repozitára.
 
 3. **Overenie nasadených aplikácií**:
    ```bash
-   kubectl get pods -n tasklist
+   kubectl get pods --namespace tasklist
    ```
    - Všetky pody by mali byť v stave `Running`.
 
