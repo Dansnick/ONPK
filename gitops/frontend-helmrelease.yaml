@@ -5,18 +5,20 @@ metadata:
   namespace: flux-system
 spec:
   interval: 15m
-  timeout: 5m
+  timeout: 20m
   releaseName: frontend
   targetNamespace: tasklist
   dependsOn:
-    name: backend-helmrelease
+    - name: backend-helmrelease
   chart:
     spec:
-      chart: ./charts/frontend
+      chart: frontend
+      version: ">=v1.0.0"
       sourceRef:
         kind: GitRepository
-        name: ONPK
+        name: onpk
         namespace: flux-system
+      path: ./charts/frontend
   valuesFrom:
     - kind: ConfigMap
       name: frontend-release

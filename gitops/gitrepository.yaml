@@ -5,6 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 1m
-  url: https://github.com/Dansnick/ONPK
+  timeout: 5m
+  url: https://github.com/Dansnick/ONPK.git
   ref: 
     branch: main

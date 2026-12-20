@@ -13,9 +13,8 @@ spec:
       labels: {{- include "backend.labels" . | nindent 8 }}
     spec:
       containers:
-      - image: {{ .Values.backend.image.repository | quote }}
+      - image: {{ .Values.backend.image.repository }}:{{ .Values.backend.image.tag }}
         name: {{ .Values.backend.image.name | quote }}
-        tag: {{ .Values.backend.image.tag | quote }}
         imagePullPolicy: {{ .Values.backend.image.pullPolicy }}
         env:
         - name: "MONGO_URL"
@@ -28,8 +27,8 @@ spec:
             fieldRef:
               fieldPath: metadata.name
         {{- range $key, $value := .Values.env }}
-          - name: {{ $key | quote }}
-            value: {{ $value | quote }}
+        - name: {{ $key | quote }}
+          value: {{ $value | quote }}
         {{- end }}
         ports:
           - containerPort: {{ .Values.backend.service.port }}

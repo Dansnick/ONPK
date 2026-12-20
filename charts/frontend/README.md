@@ -13,7 +13,7 @@
     - release: stable
     - environment: dev
   - image:
-    - repository: alreadyusedname/frontend@sha256:4a5ffc20e9af183699ef05321a86a9e333cd15cd6c28385a75bb87ba22a08e39
+    - repository: alreadyusedname/frontend
     - name: frontend
     - tag: 1.0.0
     - pullPolicy: IfNotPresent

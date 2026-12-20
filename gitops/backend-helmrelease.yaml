@@ -5,16 +5,16 @@ metadata:
   namespace: flux-system
 spec:
   interval: 15m
-  timeout: 5m
+  timeout: 20m
   releaseName: backend
   targetNamespace: tasklist
   chart:
     spec:
-      chart: ./charts/backend
-      version: "v*"
+      chart: backend
+      version: ">=v1.0.0"
       sourceRef:
         kind: GitRepository
-        name: ONPK
+        name: onpk
         namespace: flux-system
   valuesFrom:
     - kind: ConfigMap

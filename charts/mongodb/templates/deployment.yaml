@@ -13,9 +13,8 @@ spec:
       labels: {{- include "mongodb.labels" . | nindent 8 }}
     spec:
       containers:
-      - image: {{ .Values.mongodb.image.repository | quote }}
+      - image: {{ .Values.mongodb.image.repository }}:{{ .Values.mongodb.image.tag }}
         name: {{ .Values.mongodb.image.name | quote }}
-        tag: {{ .Values.mongodb.image.tag | quote }}
         imagePullPolicy: {{ .Values.mongodb.image.pullPolicy }}
         env:
         - name: "MONGO_INITDB_ROOT_USERNAME"
@@ -29,8 +28,8 @@ spec:
               name: "mongodb-secret"
               key: "password"
         {{- range $key, $value := .Values.env }}
-          - name: {{ $key | quote }}
-            value: {{ $value | quote }}
+        - name: {{ $key | quote }}
+          value: {{ $value | quote }}
         {{- end }}
         ports:
           - containerPort: {{ .Values.mongodb.service.port }}
