@@ -1,15 +1,17 @@
 FROM node:22.23.5
 
-COPY ./fri-uniza-onpk-main/backend/package.json ./
+WORKDIR /app
 
-RUN npm install
+COPY ./fri-uniza-onpk-main/backend/package.json /app
+
+RUN npm install --omit=dev
 
 COPY . .
 
-ENV PORT=8080
-ENV MONGO_URL=mongodb://localhost:27017
-ENV MONGO_DB=todos
-ENV APP_VERSION=0.0.0
+ENV PORT=
+ENV MONGO_URL=
+ENV MONGO_DB=
+ENV APP_VERSION=
 ENV INSTANCE_NAME=
 
 EXPOSE 8080

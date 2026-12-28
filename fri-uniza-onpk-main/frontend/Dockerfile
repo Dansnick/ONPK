@@ -1,14 +1,16 @@
 FROM node:22.23.5
 
-COPY ./fri-uniza-onpk-main/frontend/package.json ./
+WORKDIR /app
 
-RUN npm install
+COPY ./fri-uniza-onpk-main/frontend/package.json /app
+
+RUN npm install --omit=dev
 
 COPY . .
 
-ENV PORT=3000
-ENV BACKEND_URL=http://localhost:8080
-ENV APP_VERSION=0.0.0
+ENV PORT=
+ENV BACKEND_URL=
+ENV APP_VERSION=
 ENV INSTANCE_NAME=
 
 EXPOSE 3000
