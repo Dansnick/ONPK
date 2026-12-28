@@ -12,13 +12,12 @@ spec:
     - name: backend-helmrelease
   chart:
     spec:
-      chart: frontend
-      version: ">=v1.0.0"
+      chart: charts/frontend
+      version: ">=v0.1.0"
       sourceRef:
         kind: GitRepository
         name: onpk
         namespace: flux-system
-      path: ./charts/frontend
   valuesFrom:
     - kind: ConfigMap
       name: frontend-release
