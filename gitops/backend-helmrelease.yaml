@@ -10,8 +10,8 @@ spec:
   targetNamespace: tasklist
   chart:
     spec:
-      chart: backend
-      version: ">=v1.0.0"
+      chart: charts/backend
+      version: ">=v0.1.0"
       sourceRef:
         kind: GitRepository
         name: onpk
