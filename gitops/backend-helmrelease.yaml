@@ -8,6 +8,8 @@ spec:
   timeout: 20m
   releaseName: backend
   targetNamespace: tasklist
+  dependsOn:
+    - name: mongodb-helmrelease
   chart:
     spec:
       chart: charts/backend
